@@ -230,7 +230,13 @@ for ($i = 0; $i -lt $games.Count; $i++) {
 	& $line "X=$($x + $c)"
 	& $line "Y=$($y + $c)"
 	& $line "ToolTipText=$($g.Name)"
-	& $line "LeftMouseUpAction=$($g.Launch)"
+	# The icon fades for a few seconds after a click, so it's clear the game is starting
+	# (launchers can take a while) and a second click isn't needed. The running dot shows once it's up.
+	$fade = if ($g.Icon) { 'ImageAlpha 90' } else { 'FontColor "#ColorText#,90"' }
+	$unfade = if ($g.Icon) { 'ImageAlpha 255' } else { 'FontColor "#ColorText#"' }
+	& $line ("LeftMouseUpAction=$($g.Launch)" +
+		"[!SetOption #CURRENTSECTION# $fade][!UpdateMeter #CURRENTSECTION#][!Redraw]" +
+		"[!Delay 8000][!SetOption #CURRENTSECTION# $unfade][!UpdateMeter #CURRENTSECTION#][!Redraw]")
 	& $line "MouseOverAction=[!SetOption #CURRENTSECTION# Y $($y + $c - 4)][!UpdateMeter #CURRENTSECTION#][!Redraw]"
 	& $line "MouseLeaveAction=[!SetOption #CURRENTSECTION# Y $($y + $c)][!UpdateMeter #CURRENTSECTION#][!Redraw]"
 	if ($g.Badge) {
