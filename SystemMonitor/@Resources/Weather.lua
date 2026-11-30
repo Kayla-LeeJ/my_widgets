@@ -5,6 +5,8 @@
 -- codes: passing those characters through Lua directly garbles them.
 
 local data
+local lastOk      -- when the forecast last arrived (os.time)
+local failing     -- true while open-meteo can't be reached
 
 -- Sky colors as {top, bottom}
 local SKY = {
@@ -238,8 +240,20 @@ local function paint()
 	end
 
 	data.code, data.cover = realCode, realCover
+	paintUpdated()
 	SKIN:Bang('!UpdateMeter', '*')
 	SKIN:Bang('!Redraw')
+end
+
+-- "updated 2:05 PM", or a warning when the latest fetch failed
+local function clock(t) return (os.date('%I:%M %p', t):gsub('^0', '')) end
+function paintUpdated()
+	if not lastOk then return end
+	if failing then
+		setText('MeterUpdated', "Can't update, forecast from " .. clock(lastOk))
+	else
+		setText('MeterUpdated', 'updated ' .. clock(lastOk))
+	end
 end
 
 -- ---------------------------------------------------------------- Rainmeter entry points
@@ -261,8 +275,27 @@ function Refresh()
 	local parsed = parse(SKIN:GetMeasure('MeasureWeather'):GetStringValue())
 	if parsed and parsed.temp then
 		data = parsed
+		lastOk = os.time()
+		failing = false
 		paint()
+	else
+		Failed()
 	end
+end
+
+-- The fetch failed. With older data on screen, keep it and say how old it is;
+-- with nothing yet, replace "Loading weather..." with what went wrong.
+function Failed()
+	failing = true
+	if data then
+		paintUpdated()
+		SKIN:Bang('!UpdateMeter', 'MeterUpdated')
+	else
+		setText('MeterCondition', "Can't reach the weather service")
+		setText('MeterUpdated', 'Trying again every minute')
+		SKIN:Bang('!UpdateMeter', '*')
+	end
+	SKIN:Bang('!Redraw')
 end
 
 function Update()
