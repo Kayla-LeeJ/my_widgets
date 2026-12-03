@@ -25,3 +25,13 @@ desktop.ini
 
 # Built packages (tools/Build-Rmskin.ps1)
 dist/
+
+# Pokemon events widget: each PC's downloaded copy of the feed, picks, window spot and Pokemon pictures
+# (the shared list itself, PokemonEvents/feed/events.json, IS committed)
+PokemonEvents/events.json
+PokemonEvents/*.part
+PokemonEvents/settings.json
+PokemonEvents/state.json
+PokemonEvents/art/*.png
+PokemonEvents/art/*.part
+PokemonEvents/widget.backup*.ps1

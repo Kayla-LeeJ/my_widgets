@@ -1,0 +1,702 @@
+{
+    "updated":  "2026-12-03T23:10:00+02:00",
+    "games":  [
+                  {
+                      "id":  "pokopia",
+                      "name":  "Pokémon Pokopia",
+                      "color":  "#8BD17C",
+                      "events":  [
+                                     {
+                                         "id":  "celebrate30th-furniture",
+                                         "title":  "Shiny Stylish Set (30th anniversary)",
+                                         "kind":  "Mystery Gift",
+                                         "details":  "Furniture bundle: Antique Chest, Cute Bed, Cute Dresser, Stylish Stool, Lace Rug and Tea Set.",
+                                         "start":  "2026-11-12T00:00:00+02:00",
+                                         "end":  "2027-01-07T23:59:00+02:00",
+                                         "code":  "CELEBRATE30TH",
+                                         "approx":  false,
+                                         "pokemon":  null,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "ditto-rug",
+                                         "title":  "Ditto Rug",
+                                         "kind":  "Mystery Gift",
+                                         "details":  "Free Ditto Rug via internet Mystery Gift.",
+                                         "start":  "2026-03-05T00:00:00+02:00",
+                                         "end":  "2027-01-31T23:59:00+02:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  132,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "expansion-pass-part-2",
+                                         "title":  "Dazzling Decorations (Expansion Pass Part 2)",
+                                         "kind":  "DLC",
+                                         "details":  "Make accessories for Ditto and Pokémon, plus new Pokémon like Galcremie. Needs Expansion Pass and v3.0.0.",
+                                         "start":  "2026-12-09T00:00:00+02:00",
+                                         "end":  null,
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  null,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "antique-furniture-dec-2026",
+                                         "title":  "Antique furniture distribution",
+                                         "kind":  "Mystery Gift",
+                                         "details":  "Antique chair, chest and table, humidifier, stone fireplace and 10 stained-glass windows. Code due Dec 10.",
+                                         "start":  "2026-12-10T00:00:00+02:00",
+                                         "end":  null,
+                                         "code":  null,
+                                         "approx":  true,
+                                         "pokemon":  null,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "delibirds-gift-swap",
+                                         "title":  "Delibird\u0027s Gift Swap",
+                                         "kind":  "Event",
+                                         "details":  "Collect White and Red Gift Boxes on Dream Islands and swap them for holiday items.",
+                                         "start":  "2026-12-11T05:00:00+02:00",
+                                         "end":  "2026-12-26T04:59:00+02:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  225,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "delibirds-gift-swap-part-2",
+                                         "title":  "Delibird\u0027s Gift Swap Part 2",
+                                         "kind":  "Event",
+                                         "details":  "Swap Red Gift Boxes for New Year items; a countdown firework launches on Jan 1.",
+                                         "start":  "2026-12-26T05:00:00+02:00",
+                                         "end":  "2027-01-10T04:59:00+02:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  225,
+                                         "shiny":  false
+                                     }
+                                 ]
+                  },
+                  {
+                      "id":  "legends-za",
+                      "name":  "Pokémon Legends: Z-A",
+                      "color":  "#F5C542",
+                      "events":  [
+                                     {
+                                         "id":  "shiny-xerneas",
+                                         "title":  "Shiny Xerneas (Lv. 100)",
+                                         "kind":  "Mystery Gift",
+                                         "details":  "30th anniversary gift. Mystery Gift \u003e Get with Code/Password.",
+                                         "start":  "2026-11-12T00:00:00+02:00",
+                                         "end":  "2027-01-07T23:59:00+02:00",
+                                         "code":  "CELEBRATE30TH",
+                                         "approx":  false,
+                                         "pokemon":  716,
+                                         "shiny":  true
+                                     },
+                                     {
+                                         "id":  "ranked-season-x",
+                                         "title":  "Ranked Battle Season X",
+                                         "kind":  "Ranked",
+                                         "details":  "Only Mega Raichu X, Mega Charizard X and Mega Mewtwo X allowed. Climb ranks for Mega Stone rewards.",
+                                         "start":  "2026-11-13T06:00:00+00:00",
+                                         "end":  "2026-12-11T01:59:00+00:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  10034,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "pokeball-vivillon",
+                                         "title":  "Poké Ball Pattern Vivillon",
+                                         "kind":  "Mystery Gift",
+                                         "details":  "Vivillon campaign reward via internet Mystery Gift.",
+                                         "start":  "2026-11-06T00:00:00+02:00",
+                                         "end":  "2027-02-26T01:59:00+00:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  666,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "prepar1ng-items",
+                                         "title":  "Item bundle",
+                                         "kind":  "Mystery Gift",
+                                         "details":  "5 Max Revives, 10 Full Restores and 10 Ultra Balls.",
+                                         "start":  "2025-12-04T00:00:00+02:00",
+                                         "end":  "2027-03-31T23:59:00+02:00",
+                                         "code":  "PREPAR1NG",
+                                         "approx":  false,
+                                         "pokemon":  null,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "shiny-yveltal",
+                                         "title":  "Shiny Yveltal",
+                                         "kind":  "Mystery Gift",
+                                         "details":  "Follow-up 30th anniversary gift. Code is revealed on Dec 10.",
+                                         "start":  "2026-12-10T00:00:00+02:00",
+                                         "end":  "2027-02-04T23:59:00+02:00",
+                                         "code":  null,
+                                         "approx":  true,
+                                         "pokemon":  717,
+                                         "shiny":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "id":  "scarlet-violet",
+                      "name":  "Pokémon Scarlet \u0026 Violet",
+                      "color":  "#D9452F",
+                      "events":  [
+                                     {
+                                         "id":  "sv-walking-wake-iron-leaves-raids",
+                                         "title":  "Walking Wake / Iron Leaves Tera Raids",
+                                         "kind":  "Raid",
+                                         "details":  "5-star Tera Raids: Walking Wake in Scarlet, Iron Leaves in Violet. Reported, not yet confirmed on Serebii.",
+                                         "start":  "2026-12-04T00:00:00+00:00",
+                                         "end":  "2027-01-07T23:59:00+00:00",
+                                         "code":  null,
+                                         "approx":  true,
+                                         "pokemon":  1009,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "sv-ranked-season-41",
+                                         "title":  "Ranked Season 41 (Regulation I)",
+                                         "kind":  "Ranked",
+                                         "details":  "Open-ended final season: 2 Restricted Pokémon per team, Singles and Doubles at Level 50.",
+                                         "start":  "2026-04-01T00:00:00+00:00",
+                                         "end":  null,
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  383,
+                                         "shiny":  false
+                                     }
+                                 ]
+                  },
+                  {
+                      "id":  "champions",
+                      "name":  "Pokémon Champions",
+                      "color":  "#4FD3FF",
+                      "events":  [
+                                     {
+                                         "id":  "champions-season-m9",
+                                         "title":  "Ranked Season M-9",
+                                         "kind":  "Ranked",
+                                         "details":  "First season of Regulation M-D. Master Tier ranks 3–1 and Champion Tier open a week in.",
+                                         "start":  "2026-12-02T02:00:00+00:00",
+                                         "end":  "2027-01-06T01:59:00+00:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  null,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "champions-regulation-md",
+                                         "title":  "Regulation M-D",
+                                         "kind":  "Ranked",
+                                         "details":  "Current battle rules for ranked play through early March.",
+                                         "start":  "2026-12-02T02:00:00+00:00",
+                                         "end":  "2027-03-03T01:59:00+00:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  null,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "champions-home-transfer-promo-dec",
+                                         "title":  "HOME transfer promo",
+                                         "kind":  "Event",
+                                         "details":  "Bonus rewards for moving Pokémon into Champions via Pokémon HOME.",
+                                         "start":  "2026-12-08T00:00:00+02:00",
+                                         "end":  "2026-12-18T23:59:00+02:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  null,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "champions-mcs-dec-2026",
+                                         "title":  "Monthly Challenge Series December",
+                                         "kind":  "Tournament",
+                                         "details":  "Online Singles, register from Dec 11; battles Dec 18–21. Reward: Battle Bond Greninja.",
+                                         "start":  "2026-12-11T02:00:00+00:00",
+                                         "end":  "2026-12-21T01:59:00+00:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  658,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "champions-global-challenge-2027-iii",
+                                         "title":  "Global Challenge 2027 III",
+                                         "kind":  "Tournament",
+                                         "details":  "Online Doubles for Championship Points; register from Dec 18, battles Dec 25–28. Reward: Sneasler.",
+                                         "start":  "2026-12-18T02:00:00+00:00",
+                                         "end":  "2026-12-28T01:59:00+00:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  903,
+                                         "shiny":  false
+                                     }
+                                 ]
+                  },
+                  {
+                      "id":  "home",
+                      "name":  "Pokémon HOME",
+                      "color":  "#1F9E8F",
+                      "events":  [
+
+                                 ]
+                  },
+                  {
+                      "id":  "unite",
+                      "name":  "Pokémon UNITE",
+                      "color":  "#FFB020",
+                      "events":  [
+                                     {
+                                         "id":  "unite-coin-missions",
+                                         "title":  "Unite Coin Missions",
+                                         "kind":  "Event",
+                                         "details":  "Daily and weekly missions that award Unite Coins until service ends.",
+                                         "start":  "2026-11-12T00:00:00+02:00",
+                                         "end":  "2027-03-22T23:59:00+02:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  null,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "unite-end-of-service",
+                                         "title":  "End of service",
+                                         "kind":  "Update",
+                                         "details":  "Pokémon UNITE shuts down; servers close at this time.",
+                                         "start":  "2027-03-23T00:00:00+00:00",
+                                         "end":  null,
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  null,
+                                         "shiny":  false
+                                     }
+                                 ]
+                  },
+                  {
+                      "id":  "go",
+                      "name":  "Pokémon GO",
+                      "color":  "#1F8FD1",
+                      "events":  [
+                                     {
+                                         "id":  "go-tropical-paradise-2026",
+                                         "title":  "Tropical Paradise",
+                                         "kind":  "Event",
+                                         "details":  "Tropical-themed event with boosted spawns. Sources differ on whether it ends Dec 7 or Dec 8.",
+                                         "start":  "2026-12-01T10:00:00+02:00",
+                                         "end":  "2026-12-07T20:00:00+02:00",
+                                         "code":  null,
+                                         "approx":  true,
+                                         "pokemon":  null,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "go-regidrago-raids-dec-2026",
+                                         "title":  "Regidrago in 5-star raids",
+                                         "kind":  "Raid",
+                                         "details":  "Regidrago headlines 5-star raids.",
+                                         "start":  "2026-12-01T10:00:00+02:00",
+                                         "end":  "2026-12-08T22:00:00+02:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  895,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "go-gmax-inteleon-max-battle-day",
+                                         "title":  "Gigantamax Inteleon Max Battle Day",
+                                         "kind":  "Raid",
+                                         "details":  "6-star Gigantamax Inteleon Max Battles, shiny debut, 2x Max Battle XP. 2–5 PM.",
+                                         "start":  "2026-12-05T14:00:00+02:00",
+                                         "end":  "2026-12-05T17:00:00+02:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  834,
+                                         "shiny":  true
+                                     },
+                                     {
+                                         "id":  "go-champions-celebration-2026",
+                                         "title":  "Pokémon Champions Celebration",
+                                         "kind":  "Event",
+                                         "details":  "Charmander, Starly and Grookey spawns, special raids with Latias, Latios and more, gifts for HOME transfers.",
+                                         "start":  "2026-12-08T10:00:00+02:00",
+                                         "end":  "2026-12-14T20:00:00+02:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  4,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "go-mega-gengar-raids-dec-2026",
+                                         "title":  "Mega Gengar in Mega raids",
+                                         "kind":  "Raid",
+                                         "details":  "Mega Gengar returns to Mega raids.",
+                                         "start":  "2026-12-09T06:00:00+02:00",
+                                         "end":  "2026-12-15T22:00:00+02:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  10038,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "go-starly-spotlight-2026-12-10",
+                                         "title":  "Starly Spotlight Hour",
+                                         "kind":  "Spotlight Hour",
+                                         "details":  "Lots of Starly in the wild for one hour.",
+                                         "start":  "2026-12-10T18:00:00+02:00",
+                                         "end":  "2026-12-10T19:00:00+02:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  396,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "go-minior-geminids-2026",
+                                         "title":  "Minior Showers: Geminids",
+                                         "kind":  "Event",
+                                         "details":  "Minior shower event timed with the Geminid meteor shower.",
+                                         "start":  "2026-12-11T17:00:00+02:00",
+                                         "end":  "2026-12-16T23:59:00+02:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  774,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "go-community-day-dec-2026",
+                                         "title":  "December Community Day",
+                                         "kind":  "Community Day",
+                                         "details":  "Two days of 2026\u0027s Community Day Pokémon, 2–5 PM each day; Bisharp can evolve into Kingambit.",
+                                         "start":  "2026-12-12T14:00:00+02:00",
+                                         "end":  "2026-12-13T17:00:00+02:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  983,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "go-clone-raid-day-2026",
+                                         "title":  "Clone Special Raid Day",
+                                         "kind":  "Raid",
+                                         "details":  "Armored Mewtwo 5-star raids 2–5 PM (learns Psystrike); Clone Pikachu and starters all day.",
+                                         "start":  "2026-12-19T06:00:00+02:00",
+                                         "end":  "2026-12-19T21:00:00+02:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  150,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "go-winter-holiday-2026",
+                                         "title":  "Winter Holiday 2026",
+                                         "kind":  "Event",
+                                         "details":  "Festive holiday event with winter-themed Pokémon.",
+                                         "start":  "2026-12-22T10:00:00+02:00",
+                                         "end":  "2026-12-28T20:00:00+02:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  225,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "go-gbl-daydream-destinations",
+                                         "title":  "GO Battle League: Daydream Destinations",
+                                         "kind":  "Ranked",
+                                         "details":  "Current GBL season with rotating Mega Edition, Holiday, Jungle and other cups.",
+                                         "start":  "2026-12-01T10:00:00+02:00",
+                                         "end":  "2027-03-01T10:00:00+02:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  null,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "go-tour-alola-global-2027",
+                                         "title":  "GO Tour: Alola – Global",
+                                         "kind":  "Event",
+                                         "details":  "Global GO Tour themed on the Alola region. Dates from LeekDuck, awaiting full details.",
+                                         "start":  "2027-02-27T10:00:00+02:00",
+                                         "end":  "2027-02-28T18:00:00+02:00",
+                                         "code":  null,
+                                         "approx":  true,
+                                         "pokemon":  null,
+                                         "shiny":  false
+                                     }
+                                 ]
+                  },
+                  {
+                      "id":  "tcg-pocket",
+                      "name":  "Pokémon TCG Pocket",
+                      "color":  "#FFD54A",
+                      "events":  [
+                                     {
+                                         "id":  "tcgp-2nd-anniversary-missions",
+                                         "title":  "Second Anniversary Campaign Missions",
+                                         "kind":  "Event",
+                                         "details":  "Anniversary missions with celebration rewards.",
+                                         "start":  "2026-10-30T00:00:00+02:00",
+                                         "end":  "2026-12-15T23:59:00+02:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  null,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "tcgp-vee-vee-eevee-missions",
+                                         "title":  "Vee Vee Eevee Missions",
+                                         "kind":  "Event",
+                                         "details":  "Eevee-themed missions with rewards.",
+                                         "start":  "2026-11-20T00:00:00+02:00",
+                                         "end":  "2026-12-15T23:59:00+02:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  133,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "tcgp-ranked-season-c1",
+                                         "title":  "Ranked Match Season C1",
+                                         "kind":  "Ranked",
+                                         "details":  "Current ranked match season.",
+                                         "start":  "2026-11-01T00:00:00+02:00",
+                                         "end":  "2026-12-15T23:59:00+02:00",
+                                         "code":  null,
+                                         "approx":  true,
+                                         "pokemon":  null,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "tcgp-winter-holidays-promo",
+                                         "title":  "Winter Holidays Promo Card Event",
+                                         "kind":  "Event",
+                                         "details":  "Weekly missions for Stantler, Alcremie and Delibird promo cards.",
+                                         "start":  "2026-11-26T00:00:00+02:00",
+                                         "end":  "2026-12-26T23:59:00+02:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  234,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "tcgp-legend-of-the-silver-ocean",
+                                         "title":  "Legend of the Silver Ocean",
+                                         "kind":  "Release",
+                                         "details":  "New expansion focused on Lugia ex, with Mega Delphox ex and Mega Starmie ex.",
+                                         "start":  "2026-12-16T00:00:00+02:00",
+                                         "end":  null,
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  249,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "tcgp-silver-ocean-emblem-event",
+                                         "title":  "Silver Ocean Emblem Event",
+                                         "kind":  "Event",
+                                         "details":  "Win battles with the new set to earn emblems.",
+                                         "start":  "2026-12-20T00:00:00+02:00",
+                                         "end":  "2026-12-31T23:59:00+02:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  249,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "tcgp-promo-c-vol-2",
+                                         "title":  "Promo C Series Vol. 2",
+                                         "kind":  "Event",
+                                         "details":  "New promo card pack available for a limited time.",
+                                         "start":  "2027-01-01T00:00:00+02:00",
+                                         "end":  "2027-01-15T23:59:00+02:00",
+                                         "code":  null,
+                                         "approx":  true,
+                                         "pokemon":  null,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "tcgp-light-relay-promo",
+                                         "title":  "Light Relay Promo Event",
+                                         "kind":  "Event",
+                                         "details":  "Promo card mission event.",
+                                         "start":  "2027-01-08T00:00:00+02:00",
+                                         "end":  "2027-01-28T23:59:00+02:00",
+                                         "code":  null,
+                                         "approx":  true,
+                                         "pokemon":  null,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "tcgp-pika-pika-pikachu-missions",
+                                         "title":  "Pika Pika Pikachu Missions",
+                                         "kind":  "Event",
+                                         "details":  "Year-long Pikachu missions with rewards.",
+                                         "start":  "2026-10-20T00:00:00+02:00",
+                                         "end":  "2027-10-20T23:59:00+02:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  25,
+                                         "shiny":  false
+                                     }
+                                 ]
+                  },
+                  {
+                      "id":  "sleep",
+                      "name":  "Pokémon Sleep",
+                      "color":  "#9CC2FF",
+                      "events":  [
+                                     {
+                                         "id":  "sleep-super-skill-week-4",
+                                         "title":  "Super Skill Week Part 4",
+                                         "kind":  "Event",
+                                         "details":  "Main skills trigger more often for a week.",
+                                         "start":  "2026-12-07T04:00:00+02:00",
+                                         "end":  "2026-12-14T03:59:00+02:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  null,
+                                         "shiny":  false
+                                     }
+                                 ]
+                  },
+                  {
+                      "id":  "masters",
+                      "name":  "Pokémon Masters EX",
+                      "color":  "#C93C7E",
+                      "events":  [
+                                     {
+                                         "id":  "masters-eevee-tales-nov-2026",
+                                         "title":  "Eevee Tales",
+                                         "kind":  "Event",
+                                         "details":  "Eevee-themed event and scouts.",
+                                         "start":  "2026-11-21T06:00:00+00:00",
+                                         "end":  "2026-12-05T06:00:00+00:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  133,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "masters-many-possibilities-nov-2026",
+                                         "title":  "Many Possibilities",
+                                         "kind":  "Event",
+                                         "details":  "Limited-time event.",
+                                         "start":  "2026-11-21T06:00:00+00:00",
+                                         "end":  "2026-12-05T06:00:00+00:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  null,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "masters-kanto-gym-leaders-dec-2026",
+                                         "title":  "Kanto Gym Leaders Assembled",
+                                         "kind":  "Event",
+                                         "details":  "Battle event featuring the Kanto Gym Leaders.",
+                                         "start":  "2026-12-03T06:00:00+00:00",
+                                         "end":  "2026-12-10T06:00:00+00:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  null,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "masters-fiery-fight-paxton-calem",
+                                         "title":  "Fiery Fight – Paxton and Calem",
+                                         "kind":  "Event",
+                                         "details":  "Story event featuring Paxton and Calem.",
+                                         "start":  "2026-11-28T06:00:00+00:00",
+                                         "end":  "2026-12-31T06:00:00+00:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  null,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "masters-diantha-gardevoir-scout",
+                                         "title":  "Diantha \u0026 Gardevoir scout",
+                                         "kind":  "Event",
+                                         "details":  "Limited sync pair scout for Diantha \u0026 Gardevoir. Start date not confirmed.",
+                                         "start":  "2026-12-01T06:00:00+00:00",
+                                         "end":  "2027-01-01T06:00:00+00:00",
+                                         "code":  null,
+                                         "approx":  true,
+                                         "pokemon":  282,
+                                         "shiny":  false
+                                     }
+                                 ]
+                  },
+                  {
+                      "id":  "championships",
+                      "name":  "World Championships \u0026 Play!",
+                      "color":  "#FFC94A",
+                      "events":  [
+                                     {
+                                         "id":  "euic-2027",
+                                         "title":  "Europe International Championships",
+                                         "kind":  "Tournament",
+                                         "details":  "EUIC 2027 in London, UK.",
+                                         "start":  "2027-02-19T00:00:00+02:00",
+                                         "end":  "2027-02-21T23:59:00+02:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  null,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "naic-2027",
+                                         "title":  "North America International Championships",
+                                         "kind":  "Tournament",
+                                         "details":  "NAIC 2027 in New Orleans, Louisiana, USA.",
+                                         "start":  "2027-06-18T00:00:00+02:00",
+                                         "end":  "2027-06-20T23:59:00+02:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  null,
+                                         "shiny":  false
+                                     },
+                                     {
+                                         "id":  "worlds-2027",
+                                         "title":  "Pokémon World Championships 2027",
+                                         "kind":  "Tournament",
+                                         "details":  "Worlds 2027 in Singapore.",
+                                         "start":  "2027-08-13T00:00:00+02:00",
+                                         "end":  "2027-08-15T23:59:00+02:00",
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  null,
+                                         "shiny":  false
+                                     }
+                                 ]
+                  },
+                  {
+                      "id":  "tcg",
+                      "name":  "Pokémon Trading Card Game",
+                      "color":  "#C27C00",
+                      "events":  [
+                                     {
+                                         "id":  "tcg-flowing-fists",
+                                         "title":  "Flowing Fists",
+                                         "kind":  "Release",
+                                         "details":  "Mega Evolution-era set built around Z Mega Evolution cards. Prerelease dates not announced yet.",
+                                         "start":  "2027-02-06T00:00:00+02:00",
+                                         "end":  null,
+                                         "code":  null,
+                                         "approx":  false,
+                                         "pokemon":  null,
+                                         "shiny":  false
+                                     }
+                                 ]
+                  }
+              ]
+}

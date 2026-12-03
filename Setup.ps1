@@ -3,6 +3,7 @@
 #   - CPU, GPU and drive sensor IDs, read from LibreHardwareMonitor's web server
 #   - drive labels, matched to their Windows drive letters
 #   - weather location, looked up from a city name (open-meteo.com, no key needed)
+# and, if you want it, starts the Pokemon events widget (PokemonEvents\) with Windows.
 # Run it from the repo folder:   powershell -ExecutionPolicy Bypass -File .\Setup.ps1
 # Add -WhatIf to see what would change without writing anything.
 
@@ -12,7 +13,10 @@
 param(
 	[string]$City,
 	[ValidateSet('celsius', 'fahrenheit')][string]$Units,
-	[int]$Port = 8085
+	[int]$Port = 8085,
+	# Set up the Pokemon events widget without asking (-Pokemon) or skip it (-SkipPokemon)
+	[switch]$Pokemon,
+	[switch]$SkipPokemon
 )
 $ErrorActionPreference = 'Stop'
 
@@ -165,16 +169,55 @@ $diff = foreach ($key in $changes.Keys) {
 }
 if ($updated -eq $mine) {
 	Say '' 'Everything already matches this PC. Nothing to change.' Green
-	return
+} else {
+	$diff | ForEach-Object { Say '*' $_ }
+	if ($PSCmdlet.ShouldProcess($minePath, 'Save settings')) {
+		[IO.File]::WriteAllText($minePath, $updated)
+		Say '' "Saved $minePath" Green
+		$rainmeter = Get-Process Rainmeter -ErrorAction SilentlyContinue | Select-Object -First 1
+		if ($rainmeter) {
+			& $rainmeter.Path '!RefreshApp'
+			Say '-' 'Refreshed Rainmeter' Green
+		}
+	}
 }
-$diff | ForEach-Object { Say '*' $_ }
-if ($PSCmdlet.ShouldProcess($minePath, 'Save settings')) {
-	[IO.File]::WriteAllText($minePath, $updated)
-	Say '' "Saved $minePath" Green
-	$rainmeter = Get-Process Rainmeter -ErrorAction SilentlyContinue | Select-Object -First 1
-	if ($rainmeter) {
-		& $rainmeter.Path '!RefreshApp'
-		Say '-' 'Refreshed Rainmeter' Green
+
+# ---------------------------------------------------------------- Pokemon events widget
+# Not a Rainmeter skin: a small PowerShell window that sits on the desktop the same way.
+# Its game picker opens the first time it starts; events come from the shared feed (PokemonEvents\feed).
+$pokeDir = Join-Path $PSScriptRoot 'PokemonEvents'
+if (-not $SkipPokemon -and (Test-Path (Join-Path $pokeDir 'widget.ps1'))) {
+	Write-Host ''
+	Write-Host '  Pokemon events widget' -ForegroundColor Cyan
+	$want = $Pokemon
+	if (-not $want) { $want = (Read-Host '  Start the Pokemon events widget with Windows? (y/N)') -match '^(y|yes)$' }
+	if (-not $want) {
+		Say '-' 'Skipped. Run Setup.ps1 -Pokemon any time to set it up.' Gray
+	} else {
+		$widget = Join-Path $pokeDir 'widget.ps1'
+		$psArgs = "-NoProfile -ExecutionPolicy Bypass -STA -WindowStyle Hidden -File `"$widget`""
+
+		# Start with Windows (same shortcut name every time, so running this again just repoints it)
+		$lnk = Join-Path ([Environment]::GetFolderPath('Startup')) 'Pokemon Events Widget.lnk'
+		if ($PSCmdlet.ShouldProcess($lnk, 'Create startup shortcut')) {
+			$shell = New-Object -ComObject WScript.Shell
+			$sc = $shell.CreateShortcut($lnk)
+			$sc.TargetPath = Join-Path $PSHOME 'powershell.exe'
+			$sc.Arguments = $psArgs
+			$sc.WorkingDirectory = $pokeDir
+			$sc.WindowStyle = 7   # minimised; the script hides its own console
+			$sc.Description = 'Pokemon events desktop widget (my_widgets)'
+			$sc.Save()
+			Say '-' 'Starts with Windows' Green
+		}
+
+		Say '-' 'Events come from the shared list in this repo (updated daily), so there is nothing else to set up.' Green
+
+		# Start it now (only one copy ever runs, so this does nothing if it's already open)
+		if ($PSCmdlet.ShouldProcess($widget, 'Start the widget')) {
+			Start-Process (Join-Path $PSHOME 'powershell.exe') -ArgumentList $psArgs -WorkingDirectory $pokeDir
+			Say '-' 'Started. Pick your games in the window that opens (right-click the widget to change them later).' Green
+		}
 	}
 }
 Write-Host ''

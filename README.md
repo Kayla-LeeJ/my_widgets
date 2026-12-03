@@ -12,6 +12,8 @@
 
 A set of [Rainmeter](https://www.rainmeter.net/) widgets for Windows: hardware monitoring, weather, now playing, a Valheim server card and a game launcher that finds installed games on its own. All cards share one look and one settings file.
 
+Plus a **Pokémon events** widget: countdowns for current and upcoming events, Mystery Gift codes and ranked seasons across the Pokémon games you pick, from a shared list that updates itself daily.
+
 ## Screenshots
 
 <table align="center">
@@ -28,6 +30,9 @@ A set of [Rainmeter](https://www.rainmeter.net/) widgets for Windows: hardware m
   <tr>
     <td colspan="2" align="center"><img src="docs/screenshots/game-dock.png" alt="Game dock with two rows of game icons" width="479"></td>
   </tr>
+  <tr>
+    <td colspan="2" align="center"><img src="docs/screenshots/pokemon-events.png" alt="Pokemon events widget with Pokopia, Legends: Z-A, Pokemon GO and TCG Pocket columns of event cards and countdowns" width="620"></td>
+  </tr>
 </table>
 
 ## Widgets
@@ -43,6 +48,7 @@ A set of [Rainmeter](https://www.rainmeter.net/) widgets for Windows: hardware m
 | **Links** | YouTube and Spotify shortcuts next to Now Playing. |
 | **Valheim** | Status of a local Valheim dedicated server: online/offline, players, crossplay join code (click to copy). Start and stop buttons. |
 | **Game Dock** | Every installed Steam, Battle.net and Epic game, rescanned every minute. A dot marks games that are running. |
+| **Pokémon events** | Current and upcoming events for the Pokémon games you pick, each in its own column with the game's official logo and artwork. Countdowns, Mystery Gift codes (click to copy), progress bars and a glow on an event's last day. See [Pokémon events](#pokémon-events). |
 
 Right-click any widget and choose **Theme** to switch all of them between Midnight, Sakura, Forest, Ocean and Mono.
 
@@ -109,6 +115,7 @@ It reads your CPU, GPU and drive sensor IDs from LibreHardwareMonitor, matches d
 | `-WhatIf` | Show the changes without saving |
 | `-City "Tokyo"` | Skip the city prompt |
 | `-Units fahrenheit` | Temperature units for the weather card |
+| `-Pokemon` / `-SkipPokemon` | Set up the [Pokémon events](#pokémon-events) widget without asking, or skip it |
 
 Other settings you may want to override in `MyVariables.inc` (under a `[Variables]` line):
 
@@ -122,6 +129,40 @@ Other settings you may want to override in `MyVariables.inc` (under a `[Variable
 ### Load the widgets
 
 Right-click the Rainmeter tray icon, open **Manage**, expand **SystemMonitor**, and load each widget. Drag them into place.
+
+## Pokémon events
+
+A separate widget in [`PokemonEvents`](PokemonEvents): a small PowerShell window, not a Rainmeter skin, that sits on the desktop the same way (Win+D leaves it in place). It isn't in the `.rmskin`, so get it from source.
+
+**Start it** with the setup script, which also adds it to Windows startup:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\Setup.ps1 -Pokemon
+```
+
+or on its own:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -STA -WindowStyle Hidden -File .\PokemonEvents\widget.ps1
+```
+
+**Pick your games** in the window that opens the first time: Pokopia, Legends: Z-A, Scarlet & Violet, Champions, HOME, UNITE, GO, TCG Pocket, Sleep, Masters EX, the World Championships and the Trading Card Game. You can also switch off event types you don't care about (Spotlight Hours, Ranked, ...). Right-click the widget and choose **Choose games & event types** to change them later.
+
+On a card: hover for an **x** that hides that event (e.g. a gift you've claimed; **Hidden events** in the right-click menu brings it back). Drag to move, drag an edge to resize; more games than fit side by side wrap onto more rows.
+
+**Where the events come from.** A [GitHub Action](.github/workflows/pokemon-feed.yml) runs Claude once a day with the instructions in [`feed-task.md`](PokemonEvents/feed-task.md). It researches every game, the list is checked by [`Test-Feed.ps1`](PokemonEvents/Test-Feed.ps1) and committed as [`PokemonEvents/feed/events.json`](PokemonEvents/feed/events.json). Each widget downloads that file about once an hour (and from **Reload list**), so there is nothing to set up. Events that follow your own clock, like Pokopia events or GO Community Days, are stored without a time zone and shown in yours.
+
+Your picks and the widget's position are saved next to it in `settings.json` and `state.json`, which aren't committed.
+
+| `settings.json` | |
+|---|---|
+| `games`, `hiddenKinds` | Written by the game picker |
+| `feed` | `false` stops downloading the shared list, for when something else writes `events.json` next to the widget (for example your own Claude scheduled task following `feed-task.md`) |
+| `feedUrl` | Download a different list, e.g. from your fork |
+
+**Running the feed in a fork:** add a `CLAUDE_CODE_OAUTH_TOKEN` secret (from `claude setup-token`) and run **Pokemon events feed** from the Actions tab once. Point your widgets at your copy with `feedUrl`.
+
+**Adding a game:** add it to `$script:Catalog` in `widget.ps1` and to the catalog in `feed-task.md` with the same id. Its logo and background go in `PokemonEvents/art/brand` as `<id>-logo.png` and `<id>-bg.jpg`; without them the widget draws a title and a plain sky.
 
 ## Game Dock
 
@@ -157,6 +198,12 @@ SystemMonitor/                the Rainmeter skin
 ├── Weather/ NowPlaying/ Links/
 ├── Valheim/
 └── Dock/
+PokemonEvents/                the Pokémon events widget (not part of the .rmskin)
+├── widget.ps1                the widget, its game picker and the game catalog
+├── feed/events.json          the shared event list (updated daily by the workflow)
+├── feed-task.md              what Claude does to update it
+├── Test-Feed.ps1             checks the list before it's committed
+└── art/brand/                each game's official logo and background
 ```
 
 ## Troubleshooting
@@ -166,6 +213,8 @@ SystemMonitor/                the Rainmeter skin
 **Now Playing doesn't update.** The card talks to `DeskHelper.ps1` on port 8086. Refresh the Now Playing skin to restart it, and check nothing else uses that port.
 
 **The Valheim card never shows players or a join code.** The server needs to write a log: add `-logFile` to its `start_headless_server.bat`.
+
+**The Pokémon widget's "Updated ... ago" turns orange.** The shared list is more than two days old: check the latest **Pokemon events feed** run in the Actions tab. The widget keeps showing the last list it downloaded.
 
 **A game is missing from the dock.** The dock rescans every minute, and Steam games appear once fully downloaded. Check `DockHide` if a game should be there but isn't.
 
@@ -183,4 +232,4 @@ The Release workflow builds `my_widgets_1.1.0.rmskin` and publishes it on the Re
 
 ## License
 
-[MIT](LICENSE). Game logos and artwork (in `SystemMonitor/@Resources/Icons` and `Images`, and the icons the dock downloads) belong to their respective owners, such as Blizzard Entertainment, Iron Gate and Lazy Bear Games, and are not covered by the MIT license.
+[MIT](LICENSE). Game logos and artwork (in `SystemMonitor/@Resources/Icons` and `Images`, `PokemonEvents/art/brand`, and the icons and Pokémon pictures the widgets download) belong to their respective owners, such as Blizzard Entertainment, Iron Gate, Lazy Bear Games, and The Pokémon Company, Nintendo and their partners, and are not covered by the MIT license. Pokémon pictures come from the [PokeAPI sprites](https://github.com/PokeAPI/sprites) collection.
