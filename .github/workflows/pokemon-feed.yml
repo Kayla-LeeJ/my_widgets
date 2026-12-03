@@ -1,0 +1,46 @@
+# Once a day: Claude looks up current and upcoming events for every game the Pokemon events widget
+# knows (instructions in PokemonEvents/feed-task.md), the list is checked, and it's committed as
+# PokemonEvents/feed/events.json. Every installed widget downloads that file about once an hour.
+# Run it by hand from the Actions tab: Pokemon events feed > Run workflow.
+name: Pokemon events feed
+
+on:
+  schedule:
+    - cron: '17 5 * * *'   # 05:17 UTC every day
+  workflow_dispatch:
+
+permissions:
+  contents: write   # to commit the new list
+  id-token: write   # for the Claude action
+
+concurrency:
+  group: pokemon-feed
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Look up events with Claude
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            Follow the instructions in PokemonEvents/feed-task.md exactly. Today's date is the date of this run.
+          claude_args: '--allowedTools "WebSearch,WebFetch,Read,Write,Edit,Bash(python3:*)" --max-turns 250'
+
+      - name: Check the list
+        shell: pwsh
+        run: ./PokemonEvents/Test-Feed.ps1
+
+      - name: Commit the new list
+        run: |
+          git add PokemonEvents/feed/events.json
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Pokemon events feed: daily update [skip ci]"
+          git push
